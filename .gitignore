@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+DESIGN.md
+PRD-*.md
+index.old.html
+index.standalone.html
+Readme.md
+*.log
+.DS_Store
+Thumbs.db
