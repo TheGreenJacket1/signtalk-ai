@@ -31,17 +31,6 @@ npm run preview
 
 Hasil produksi dibuat di direktori `dist/`.
 
-## Deploy ke GitHub Pages
-
-Workflow GitHub Actions di `.github/workflows/deploy.yml` otomatis menjalankan build dan deploy setiap ada push ke branch `main`.
-
-1. Buka **Settings → Pages** pada repositori GitHub.
-2. Pada **Build and deployment → Source**, pilih **GitHub Actions**.
-3. Push ke `main` atau jalankan workflow **Deploy to GitHub Pages** secara manual.
-4. Situs akan tersedia di `https://thegreenjacket1.github.io/signtalk-ai/` setelah workflow berhasil.
-
-Fitur kamera hanya berfungsi pada HTTPS atau localhost dan setelah izin kamera diberikan.
-
 ## Catatan
 
 - Model dan runtime MediaPipe dimuat dari CDN saat fitur kamera digunakan; koneksi internet diperlukan.
