@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import HeroScene3D from './components/HeroScene3D.jsx';
 import HandDiagramSVG from './components/HandDiagramSVG.jsx';
 import { SIGNS, SIGN_MAP, ALIAS, PRESETS, DEMO_IDS, BONES } from './data/signs.js';
 import { CFG, createHybridRuntime, classifyFrame, pushVote } from './engine/classifier.js';
@@ -130,7 +129,6 @@ export default function App() {
   const toastSeqRef = useRef(0);
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [stageHovered, setStageHovered] = useState(false);
   const [mode, setMode] = useState('idle');
   const [loadingCam, setLoadingCam] = useState(false);
   const [camError, setCamError] = useState('');
@@ -269,18 +267,6 @@ export default function App() {
           start: 'top top',
           end: 'bottom bottom',
           scrub: 0.8
-        }
-      });
-
-      gsap.to('.stage-3d', {
-        y: 44,
-        scale: 0.95,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.5
         }
       });
 
@@ -743,19 +729,19 @@ export default function App() {
       <div className="shell">
         <main id="top">
           <section className="hero">
-            <div>
+            <div className="hero-copy">
               <h1 className="hero-title">
                 <span className="kinetic-mask">
-                  <span className="kinetic-line-inner">Terjemahkan bahasa</span>
+                  <span className="kinetic-line-inner">Terjemahkan bahasa isyarat</span>
                 </span>
                 <span className="kinetic-mask">
-                  <span className="kinetic-line-inner">isyarat dengan presisi</span>
-                </span>
-                <span className="kinetic-mask">
-                  <span className="kinetic-line-inner">visual secara langsung.</span>
+                  <span className="kinetic-line-inner">dengan presisi visual secara langsung.</span>
                 </span>
               </h1>
 
+              </div>
+
+              <div className="hero-side">
               <div className="hero-actions hero-copy-reveal">
                 <button
                   type="button"
@@ -783,15 +769,6 @@ export default function App() {
                 <span><span className="kbd-hint mono">C</span> kalibrasi</span>
                 <span><span className="kbd-hint mono">Esc</span> tutup</span>
               </div>
-            </div>
-
-            <div
-              className="stage-3d reticle"
-              onMouseEnter={() => setStageHovered(true)}
-              onMouseLeave={() => setStageHovered(false)}
-            >
-              <HeroScene3D mode={mode} lightsOn={lightsOn} hovered={stageHovered} />
-              <div className="stage-3d-hint">Klik untuk putar</div>
             </div>
           </section>
 
@@ -1241,7 +1218,7 @@ export default function App() {
 
         <footer className="site-footer">
           <span>SignTalk AI v2: alat bantu belajar isyarat dasar untuk latihan pribadi.</span>
-          <span className="mono">Three.js 0.187.0 · R3F 9.8.2 · GSAP 3.15.1</span>
+          <span className="mono">GSAP 3.15.1</span>
         </footer>
       </div>
 
